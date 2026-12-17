@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张天赐 · 个人简历</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #252b27;
+  --muted: #62685f;
+  --line: #dcded5;
+  --workspace: #efefe9;
+  --paper: #fffefa;
+  --accent: #356148;
+  --accent-tint: #e8eee5;
+  --experience-ink: #356148;
+  --experience-tint: #e8eee5;
+  --research-ink: #315d7b;
+  --research-tint: #e6eef5;
+  --project-ink: #795b39;
+  --project-tint: #f2ece2;
+  --body: "Times New Roman", "SimSun", "宋体", serif;
+  --heading: "Times New Roman", "SimSun", "宋体", serif;
+  --section-font: "Times New Roman", "Resume Hei", "SimHei", "黑体", sans-serif;
+  font-synthesis: weight;
+  -webkit-font-smoothing: antialiased;
+}
+
+@font-face {
+  font-family: "Resume Hei";
+  src: local("SimHei");
+  font-style: normal;
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "Resume Kai";
+  src: local("KaiTi");
+  font-style: normal;
+  font-weight: 400 700;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+body {
+  min-width: 210mm;
+}
+
+h1, h2, h3, h4, p, ol, ul, dl, dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.resume {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  margin: 0 auto;
+  padding: 8mm 10mm 7mm;
+  background: var(--paper);
+  font-size: 9.8pt;
+  line-height: 1.38;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.resume-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+  border-bottom: 1.4px solid var(--accent);
+  padding-bottom: 1.5mm;
+  margin-bottom: 1mm;
+}
+
+.resume-position {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .01em;
+}
+
+.resume-name {
+  font-family: "Times New Roman", "Resume Kai", "KaiTi", "楷体", serif;
+  font-size: 31pt;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  margin: 1.2mm 0 0;
+}
+
+.resume-name strong {
+  font-weight: 700;
+  -webkit-text-stroke: .45px currentColor;
+}
+
+.header-note {
+  max-width: 78mm;
+  padding: 0;
+  font-size: 9.5pt;
+  line-height: 1.65;
+  color: #4d574b;
+}
+
+.small-rule {
+  display: block;
+  width: 8mm;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 1.5mm;
+}
+
+.header-note strong,
+.entry-points strong {
+  font-weight: 700;
+  -webkit-text-stroke: .16px currentColor;
+}
+
+.body-highlight,
+.header-note strong {
+  background: #f8efcf;
+  color: inherit;
+  padding: 0 .35mm;
+  border-radius: .65mm;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 4mm;
+  font-style: normal;
+  font-size: 9.1pt;
+  padding-bottom: 1mm;
+  margin-bottom: .5mm;
+  color: #4b5549;
+}
+
+.contact-row > :not(:first-child) {
+  border-left: 1px solid #d4d8ce;
+  padding-left: 4mm;
+}
+
+.contact-row a,
+.evidence-link a {
+  text-decoration: none;
+}
+
+.contact-row a:hover,
+.evidence-link a:hover {
+  text-decoration: underline;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3mm;
+}
+
+.link-icon {
+  width: 3.1mm;
+  height: 3.1mm;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--accent);
+}
+
+.resume-section + .resume-section {
+  margin-top: 2.3mm;
+}
+
+.resume-section .section-heading {
+  display: block;
+  padding-bottom: .7mm;
+  margin-bottom: 1.1mm;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-section h3 {
+  display: block;
+  font-family: var(--section-font);
+  font-size: 12.2pt;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: .04em;
+  color: var(--ink);
+  -webkit-text-stroke: .20px currentColor;
+}
+
+.education-item + .education-item {
+  margin-top: 1.1mm;
+  padding-top: .9mm;
+  border-top: 1px solid #e3e5dd;
+}
+
+.education-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 4mm;
+  align-items: baseline;
+}
+
+.education-line > div {
+  display: flex;
+  gap: 3.5mm;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.education-line h4 {
+  font-family: var(--section-font);
+  font-size: 10pt;
+  font-weight: 700;
+  -webkit-text-stroke: .20px currentColor;
+}
+
+.education-line p {
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.education-line time {
+  font-size: 9pt;
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.education-detail {
+  font-size: 8.75pt;
+  color: #4b5549;
+  margin-top: .35mm;
+  line-height: 1.38;
+}
+
+[aria-labelledby="experience-title"] {
+  --entry-ink: var(--experience-ink);
+  --entry-tint: var(--experience-tint);
+}
+
+[aria-labelledby="experience-title"] > .entry[data-tone="research"] {
+  --entry-ink: var(--research-ink);
+  --entry-tint: var(--research-tint);
+}
+
+[aria-labelledby="projects-title"] {
+  --entry-ink: var(--project-ink);
+  --entry-tint: var(--project-tint);
+}
+
+.entry + .entry {
+  margin-top: 1.6mm;
+  padding-top: 1.1mm;
+  border-top: 1px solid #e3e5dd;
+}
+
+.entry-heading {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--entry-tint);
+  border-radius: 1.2mm;
+  box-shadow: 0 0 0 .45mm var(--entry-tint);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.entry-heading td {
+  padding: 0;
+  vertical-align: baseline;
+}
+
+.entry-heading .entry-project,
+.entry-heading .entry-context {
+  text-align: left;
+  padding-right: 2.5mm;
+}
+
+.entry-heading .entry-project {
+  padding-left: 1.6mm;
+}
+
+.entry-heading .entry-context {
+  white-space: nowrap;
+}
+
+.entry-heading .entry-date {
+  width: 1%;
+  padding-right: 1.6mm;
+  font-size: 9pt;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.entry h4 {
+  font-family: var(--section-font);
+  font-size: 9.9pt;
+  font-weight: 700;
+  line-height: 1.4;
+  -webkit-text-stroke: .20px currentColor;
+}
+
+.entry-title h4 {
+  display: inline;
+}
+
+.entry-meta {
+  color: var(--entry-ink);
+  font-size: 8.7pt;
+  font-weight: 700;
+  line-height: 1.4;
+  -webkit-text-stroke: .16px currentColor;
+}
+
+.entry-heading time {
+  font-size: 9pt;
+  line-height: 1.5;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-points {
+  padding-left: 3.5mm;
+  margin-top: .7mm;
+}
+
+.entry-points li {
+  margin-top: .25mm;
+  padding-left: .3mm;
+}
+
+.entry-points li::marker {
+  color: var(--accent);
+  font-size: 6px;
+}
+
+.evidence-link {
+  border-left: 2px solid var(--entry-ink);
+  padding-left: 2mm;
+  margin-top: .8mm;
+  color: #525d4c;
+  font-size: 8.9pt;
+  line-height: 1.4;
+}
+
+.inline-code {
+  font-family: "Times New Roman", Consolas, monospace;
+  font-size: 9.2pt;
+}
+
+.document-updated {
+  margin-top: 2.5mm;
+  text-align: right;
+  color: var(--muted);
+  font-size: 8pt;
+}
+
+@media screen and (max-width: 580px) {
+  body {
+    min-width: 0;
+  }
+  .resume {
+    width: 100%;
+    padding: 24px 18px;
+    font-size: 10.5pt;
+    line-height: 1.6;
+  }
+  .resume-header {
+    display: block;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+  }
+  .header-note {
+    margin-top: 12px;
+    max-width: none;
+  }
+  .contact-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .contact-row > :not(:first-child) {
+    padding: 0;
+    border: 0;
+  }
+  .education-line {
+    display: block;
+  }
+  .education-line > div {
+    display: block;
+  }
+  .education-line time {
+    display: block;
+    margin-top: 4px;
+  }
+  .entry-heading {
+    display: block;
+    padding: 6px 8px;
+  }
+  .entry-heading colgroup {
+    display: none;
+  }
+  .entry-heading tbody,
+  .entry-heading tr,
+  .entry-heading td:is(.entry-project, .entry-context, .entry-date) {
+    display: block;
+    width: auto;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .entry-meta {
+    display: block;
+    margin-top: 3px;
+  }
+  .entry-heading time {
+    display: block;
+    margin-top: 2px;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 0;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm;
+    background: var(--paper);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .resume {
+    width: 210mm;
+    margin: 0;
+    padding: 0 10mm;
+    background: var(--paper);
+    box-shadow: none;
+    overflow: visible;
+  }
+  .entry {
+    break-inside: avoid;
+  }
+  .print-break-before {
+    break-before: page;
+  }
+  .education-item {
+    break-inside: avoid;
+  }
+  .section-heading,
+  .resume-section h3,
+  .entry-heading {
+    break-after: avoid;
+  }
+  p, li {
+    orphans: 2;
+    widows: 2;
+  }
+}
+</style>
+</head>
+<body data-accent="forest">
+<article class="resume" id="resume" aria-label="张天赐的个人简历">
+  <header class="resume-header">
+    <div class="identity">
+      <p class="resume-position">AI Agent 架构 / Deep Research / LLM SFT &amp; RL</p>
+      <h2 class="resume-name"><strong>张天赐</strong></h2>
+    </div>
+    <div class="header-note">
+      <span class="small-rule" aria-hidden="true"></span>
+      <p><strong>2027 届应用统计学硕士（推免保研）<br>上海财经大学 · StatAI-Lab 实验室</strong></p>
+    </div>
+  </header>
+
+  <address class="contact-row">
+    <span class="contact-item">
+      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <a href="tel:+8618679415427">+86 186-7941-5427</a>
+    </span>
+    <span class="contact-item">
+      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <a href="mailto:z_tianci2021@163.com">z_tianci2021@163.com</a>
+    </span>
+    <span class="contact-item">
+      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      <a href="https://github.com/ztcxzwsteam" target="_blank" rel="noopener">github.com/ztcxzwsteam</a>
+    </span>
+    <span class="contact-item">
+      <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 5-5.5 8-5.5s6.4 1.7 8 5.5"/></svg>
+      <span>2002.09 · 中共党员</span>
+    </span>
+  </address>
+
+  <section class="resume-section education-section" aria-labelledby="education-title">
+    <div class="section-heading">
+      <h3 id="education-title">教育背景</h3>
+    </div>
+    <div class="education-item">
+      <div class="education-line">
+        <div>
+          <h4>上海财经大学（211 / 双一流）· 统计与数据科学学院 · 应用统计学（硕士）</h4>
+          <p>StatAI-Lab 实验室 · GPA 3.74 / 4.0</p>
+        </div>
+        <time>2025.09 - 2027.06</time>
+      </div>
+      <p class="education-detail">导师：周帆教授（青年长江学者） · 主修课程：自然语言处理、大模型原理及应用、统计学习、数据分析与统计建模、模式识别与图像处理</p>
+    </div>
+    <div class="education-item">
+      <div class="education-line">
+        <div>
+          <h4>大连海事大学（211 / 双一流）· 理学院 · 统计学（本科）</h4>
+          <p>推免保研 · GPA 4.24 / 5.0（Top-1）</p>
+        </div>
+        <time>2021.09 - 2025.06</time>
+      </div>
+      <p class="education-detail">主修课程：深度学习、机器学习、统计数据挖掘、数学分析、贝叶斯分析、时间序列分析、生物信息学</p>
+    </div>
+  </section>
+
+  <section class="resume-section" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <h3 id="experience-title">实习经历</h3>
+    </div>
+
+    <div class="entry">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>资管投资尽调智能体 Agent 系统</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">上海致邃投资 · AI 应用开发实习生（核心负责人）</strong></td>
+            <td class="entry-date"><time>2026.04 - 2026.07</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>系统定位与架构：</strong>面向资管业务打造生产级智能尽调与报告填报平台，基于 Python / FastAPI / Pi Agent / Milvus / PostgreSQL / MinIO（S3）与 TypeScript / Bun 构建，解耦 Agent 调度层与资产微服务，打通模板解析、知识对齐到原文档回写闭环。</li>
+        <li><strong>双模长链路编排：</strong>基于 Pi Agent 编排即时流式问答与 <span class="inline-code">word-rag-document-fill</span> 报告填报双流链路，由主 Agent 统一执行任务状态追踪、长文档子任务拆解与多工具异步调度。</li>
+        <li><strong>Word 结构化无损解析：</strong>集成 OfficeCLI 引擎将非结构化 Docx 转为语法树（AST），高精度定位问答槽位与矩阵表格拓扑；多源检索后局部精准更新节点，实现原模板字体、段落排版与线框无损还原。</li>
+        <li><strong>父子检索与防幻觉：</strong>采用大纲为父节点（保留全局语境）、指标为子节点（构建 Milvus 索引）的父子检索架构，结合标量硬过滤（年份 / 产品）+ 语义召回与 Citation 引注协议防幻觉，核心知识准确率达 <strong><mark class="body-highlight">96.5%</mark></strong>。</li>
+        <li><strong>业务落地提效：</strong>单份数十页复杂尽调报告耗时由传统人工半天压缩至 <strong><mark class="body-highlight">10 分钟以内（提效 90%）</mark></strong>，覆盖 <strong><mark class="body-highlight">90% 以上日常投研尽调咨询</mark></strong>。</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>量化金融智能投顾 Agent 系统</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">上海致邃投资 · AI 应用开发实习生（主要负责人）</strong></td>
+            <td class="entry-date"><time>2026.06 - 2026.09</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>独立 Runtime 与分支仲裁：</strong>基于 TypeScript / Bun / ElysiaJS / PostgreSQL（Prisma）/ Pi Agent / SSE 构建异步高性能运行时，隔离推流与推理调度；前置 Runtime Route 决策状态机，结合 Guard 规则与置信度 Selector 仲裁分支，<strong><mark class="body-highlight">消除多轮交互意图漂移</mark></strong>，支持自然语言多策略行情查询、量化归因诊断与策略对比。</li>
+        <li><strong>Skill 治理与解耦：</strong>落地 Skill / Tool / Workflow 三权分立架构，将量化策略封装为独立版本化能力包，运行时动态装配思维链 Prompt，并在能力包内严格限制工具调用边界。</li>
+        <li><strong>工具集与预算熔断：</strong>规范化接入 <strong><mark class="body-highlight">30+ 细粒度量化计算工具</mark></strong>，设计 <strong><mark class="body-highlight">Tool Call Budget 预算熔断机制</mark></strong>防止递归死循环；制定 Tool UI Extras 旁路协议，实现 Plotly 时序图表秒级流式并发渲染。</li>
+        <li><strong>会话焦点与长轮次追踪：</strong>自研规则驱动的 Session Product Focus 状态机，解决金融对话“主语缺失、代词指代”痛点；以词典树贪婪匹配与正则识别合流/剔除信号，微秒级执行并集/差集运算并跨轮固化上下文，<strong><mark class="body-highlight">减少 40% 冗余交互</mark></strong>，常态化覆盖指增、中性等多条量化策略线。</li>
+        <li><strong>全链路可观测性：</strong>基于 OpenTelemetry 自研观测模块，将 Agent Run 全链路投影至 Langfuse Trace，实现 <strong>Run ↔ Trace 幂等映射</strong>、Payload 脱敏、采样与 Fail-open 降级。</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="resume-section" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <h3 id="projects-title">项目经历</h3>
+    </div>
+
+    <div class="entry">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>DGR-MoLE：双粒度混合专家路由的大模型多任务微调框架</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">StatAI-Lab · 一作（投稿 ICLR 2026）</strong></td>
+            <td class="entry-date"><time>2026.03 - 2026.09</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>研究动机与底座：</strong>基于 PyTorch / HuggingFace Transformers / PEFT / BitsAndBytes（4-bit QLoRA）/ LoRA / MoE，解决数学逻辑推理与常识判断联合微调中的负迁移、梯度冲突与专家表征退化痛点，以 Mistral-7B 为底座在 <strong><mark class="body-highlight">11 个经典基准达到 SOTA</mark></strong>。</li>
+        <li><strong>双粒度语义路由（DGR）：</strong>首创 DGR 机制，提取序列池化语义作为全局语义锚点指导激活，并将 KL 散度全局对齐因子融入 Token 级门控，根治纯 Token 路由导致的上下文语义碎片化。</li>
+        <li><strong>参数正交协同门控：</strong>在 PyTorch 中构建主导–互补协同门控，动态提取各专家低秩矩阵（<em>B<sub>i</sub>A<sub>i</sub></em>）Frobenius 范数余弦相似度并施加正交惩罚，强制专家表征解耦，根除同质化坍塌。</li>
+        <li><strong>弹性 Top-k 稀疏推理与成果：</strong>设计实例复杂度预测头，训练期调节路由温度，推理期实现弹性 Top-k 执行（<em>k</em> ∈ [1, 3]）兼顾响应速度与多专家协同；仅需 <strong><mark class="body-highlight">18.91M 训练参数（占全模 0.26%）</mark></strong>，斩获 <strong><mark class="body-highlight">77.68% 综合准确率</mark></strong>（超 MoELoRA +2.09%、AdaMoLE +17.39%、GOAT +14.68%），数学任务由 Baseline 坍塌的 8.01% 提升至 <strong><mark class="body-highlight">41.95%</mark></strong>，超越 83.89M 参数的单任务独立微调 LoRA 专家上限（76.84%）。</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>A 股多智能体自主投研决策系统（TradingAgent）</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">核心成员</strong></td>
+            <td class="entry-date"><time>2025.07 - 2026.10</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>16 智能体分层博弈架构：</strong>基于 Python / LangGraph / FastAPI / React 19 / SSE / Vite 构建“感知 → 博弈 → 操盘 → 风控 → CIO 终审”<strong><mark class="body-highlight">16 智能体分层编排网络</mark></strong>，通过多空辩论（Bull vs Bear，支持异构大模型对战）与三方风控轮转推演消除单模型偏见，博弈前置 Quality Gate 门禁拦截幻觉研报。</li>
+        <li><strong>零成本异构数据与防未来函数：</strong>直连通达信 TCP（mootdx）、东财、腾讯与财联社数据源，实现<strong><mark class="body-highlight">数据采购 0 成本</mark></strong>并覆盖 <strong><mark class="body-highlight">A 股 5000+ 标的</mark></strong>毫秒级行情；设计自适应防抖节流与交易日时空截断机制，杜绝回测未来数据泄露。</li>
+        <li><strong>高并发拓扑与子图沙箱隔离：</strong>将前置 7 大分析师由串行重构为 Fan-Out / Fan-In 并发拓扑，前置耗时<strong><mark class="body-highlight">缩减 65%（3+ 分钟 → 40 秒内）</mark></strong>；采用 ReAct 独立子图沙箱在子图内自循环消化工具调用与状态，根除并发消息污染。</li>
+        <li><strong>实盘辅助与规则约束：</strong>内置 A 股 T+1、涨跌停等交易规则硬约束，有效解决通用模型“单向偏颇、缺乏防守位”痛点，高质量投研报告与置信度评级已稳定应用于日常复盘与持仓决策。</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>StatProver 阶段式数学证明智能体系统</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">核心成员</strong></td>
+            <td class="entry-date"><time>2025.11 - 2026.05</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>7 专职 Agent 阶段式流转：</strong>基于 Python / Flask / LangChain / ChromaDB / SQLite / MathJax 面向统计学与概率论推导任务构建解耦工作流，通过全局 SessionManager 与状态机控制四阶段工件流转与上下文隔离；引入 IntentRouter 实时分类多轮意图，高效分流新题重置、增量修订与步骤 QA 支线。</li>
+        <li><strong>人机协同 RAG 与 Easy-to-Medium 升级：</strong>构建“向量匹配 + Result/Direction 元数据标签”双路剪枝检索；独创 <strong>Easy-to-Medium 升级机制</strong>，以简短 Easy 问题作 Embedding 召回并在内存哈希中 O(1) 升级为 Medium 证明全文，攻克长文本向量稀释，支持增量补搜、人工剔除与手动注入。</li>
+        <li><strong>状态感知视觉与引用度量：</strong>集成 Qwen-VL 底座设计 State-aware 分阶段视觉提示词，面向形式化/规划/推导阶段高精度转录 LaTeX 公式；开发 <span class="inline-code">calculate_usage_stats</span> 定量统计文献真实引用率，闭环调优 RAG 召回精度。</li>
+        <li><strong>量化评测成果：</strong>RAG 检索准确率提升至 <strong><mark class="body-highlight">95.2%</mark></strong>，检索噪声率降低 <strong><mark class="body-highlight">70%</mark></strong>，纠优平均交互次数减少 <strong><mark class="body-highlight">65%</mark></strong>；结合四阶段解耦与 LLM 差分格式重试，逻辑断层与公式幻觉率由 <strong><mark class="body-highlight">28% 降至 5.8%</mark></strong>，整体证明成功率达 <strong><mark class="body-highlight">91.5%</mark></strong>。</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>DeepResearch 企业级多智能体深度调研系统</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">主要负责人 · 开源项目</strong></td>
+            <td class="entry-date"><time>2025.12 - 2026.04</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>8 专家 Agent 协同编排：</strong>基于 Python / LangGraph / LangChain / FastAPI / DeepSeek 编排路由、规划、网络侦察、本地侦察、证据裁判、分析、反思、撰稿 8 大专家 Agent；意图路由采用“规则引擎 + 大模型”双模态设计，精准分流直接问答与深度调研链路。</li>
+        <li><strong>双源检索与证据审计：</strong>构建“Tavily API 实时网络检索 + Milvus RAG 本地企业知识库”双检链路；证据裁判基于信源权威度评分执行去重、冲突检测与审计标记，筛选高置信证据。</li>
+        <li><strong>三层记忆架构：</strong>搭建短期会话记忆（PostgreSQL）、长期用户记忆（PostgreSQL）与向量级语义记忆（Milvus）三层架构，统一封装跨会话上下文继承接口。</li>
+        <li><strong>量化评测成果：</strong>在 200 条复杂查询测试集上，回答幻觉率由 <strong><mark class="body-highlight">25% 降至 6%</mark></strong>，引用准确率达 <strong><mark class="body-highlight">94%</mark></strong>；低质量信源占比由 45% 降至 12%；意图路由准确率达 <strong><mark class="body-highlight">96%</mark></strong>，减少 <strong><mark class="body-highlight">60% 无效深研调用</mark></strong>。</li>
+      </ul>
+      <p class="evidence-link">GitHub：<a href="https://github.com/ztcxzwsteam/deep-research-agent" target="_blank" rel="noopener">https://github.com/ztcxzwsteam/deep-research-agent</a></p>
+    </div>
+
+    <div class="entry print-break-before">
+      <table class="entry-heading" role="presentation">
+        <tbody>
+          <tr>
+            <td class="entry-title entry-project"><h4>多智能体云平台智能客服系统（Multi-Agent）</h4></td>
+            <td class="entry-title entry-context"><strong class="entry-meta">主要负责人 · 开源项目</strong></td>
+            <td class="entry-date"><time>2025.10 - 2026.01</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="entry-points">
+        <li><strong>多 Agent 协作与 MCP 工具化：</strong>基于 Python / LangGraph / LangChain / DeepSeek 按业务域拆分 4 个核心专家 Agent，由 Orchestrator 统一意图路由并借助全局 AgentState 共享上下文；通过 MCP 协议将底层 MySQL 与业务 API 封装为标准化 Server，实现工具解耦复用。</li>
+        <li><strong>双轨多级记忆系统：</strong>设计基于 Redis 的会话级短期记忆（含 TTL 与滑动窗口压缩防超限）及基于 Milvus 的用户长期偏好记忆；会话前融合注入 Prompt，会话后异步触发偏好抽取，消除跨会话重复沟通。</li>
+        <li><strong>图向量混合检索：</strong>构建 Milvus 向量检索 + Neo4j 知识图谱双路召回链路，Milvus 处理模糊语义长文本，Neo4j（Cypher 查询 + Fallback）精准处理产品属性与地域依赖等网状关系。</li>
+        <li><strong>落地成效：</strong>复杂场景下意图路由准确率达 <strong><mark class="body-highlight">95% 以上</mark></strong>，长周期对话中用户“重复陈述背景”轮次减少 <strong><mark class="body-highlight">45%</mark></strong>，客户满意度评分（CSAT）提升 <strong><mark class="body-highlight">18%</mark></strong>。</li>
+      </ul>
+      <p class="evidence-link">GitHub：<a href="https://github.com/ztcxzwsteam/claud-agent" target="_blank" rel="noopener">https://github.com/ztcxzwsteam/claud-agent</a></p>
+    </div>
+  </section>
+
+  <section class="resume-section" aria-labelledby="skills-title">
+    <div class="section-heading">
+      <h3 id="skills-title">专业技能</h3>
+    </div>
+    <ul class="entry-points">
+      <li><strong>Agent 架构与编排：</strong>熟悉主流 Agent 框架与 ReAct / Plan-Execute / Multi-Agent 等编排范式；具备自研多 Agent 编排引擎（asyncio + DAG + 状态机）与 Agent Loop 从 0 到 1 的设计与工程落地能力，熟练运用 MCP、A2A 与 Function Calling。</li>
+      <li><strong>记忆、RAG 与可观测性：</strong>深刻理解 Agent 应用状态管理，能够手动实现长短期混合记忆系统（Redis / PostgreSQL / Milvus）及图向量混合检索（Neo4j / Milvus）；具备基于 Langfuse 与 OpenTelemetry 的全链路观测与测评经验。</li>
+      <li><strong>大模型训练与微调：</strong>熟悉 SFT / RL 算法原理与 RLHF 完整流程（SFT / RM / RL），熟练使用 PyTorch / PEFT / LoRA 结合 RAG 构建全链路智能医疗问答系统及多任务微调框架。</li>
+      <li><strong>工程栈与开发工具：</strong>Python / TypeScript / Bun / FastAPI / ElysiaJS / PostgreSQL / Prisma / Linux / Docker；LangChain / LangGraph / LlamaIndex / LangSmith / ModelScope / AutoGen / CrewAI / DeepAgents / Cursor / Codex。</li>
+    </ul>
+  </section>
+
+  <section class="resume-section" aria-labelledby="honors-title">
+    <div class="section-heading">
+      <h3 id="honors-title">荣誉奖项</h3>
+    </div>
+    <ul class="entry-points">
+      <li><strong>学业与奖学金：</strong>2025 年辽宁省优秀本科毕业生、连续两年小米奖学金、大连海事大学校级三好学生（专业第一推免）。</li>
+      <li><strong>竞赛与语言能力：</strong>连续两届“正大杯”市场调研分析大赛国家三等奖；英语四、六级证书（CET-4 / CET-6）。</li>
+    </ul>
+  </section>
+
+  <footer class="document-updated">更新于 2026.12.17</footer>
+</article>
+</body>
+</html>
